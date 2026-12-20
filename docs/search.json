@@ -25,7 +25,21 @@
     "href": "index.html",
     "title": "Kaixing Liu 刘开星",
     "section": "",
-    "text": "Welcome to My Website!\nI am currently a graduate student in the Department of Biostatistics at Vanderbilt University.\n\n\nEducation\nPhD in Biostatistics, 2023-2028 (expected), Vanderbilt University\nBS in Biological Science (minor in Economics and Statistics), 2018-2023, Tsinghua University\nHigh School, 2015-2018, The High School Attached to Hunan Normal Univeristy\n\n\nResearch Interest\nCausal Inference: g-computation, semi-parametric theory & methods and etc.\nMachine Learning and Deep Learning\nFundamental Problems of Statistics and Data Visualization"
+    "text": "Welcome to My Website!\nI am currently a PhD Candidate in the Department of Biostatistics at Vanderbilt University.\n\n\nEducation\nPhD in Biostatistics, 2023-2028 (expected), Vanderbilt University\nBS in Biological Science (minor in Economics and Statistics), 2018-2023, Tsinghua University\nHigh School, 2015-2018, The High School Attached to Hunan Normal Univeristy\n\n\nResearch Interest\nCausal Inference: g-computation, semi-parametric theory & methods and etc.\nMachine Learning and Deep Learning\nFundamental Problems of Statistics and Data Visualization"
+  },
+  {
+    "objectID": "blog/12-20-2026-Blog3/index.html",
+    "href": "blog/12-20-2026-Blog3/index.html",
+    "title": "Real-World Federated Survival Analysis on HIV Epidemiology",
+    "section": "",
+    "text": "This is about my first published first-authored paper of a fun and inherently collaborative project. It is not that I became interested in federated learning first and then started working on this project. Instead, I was offered an opportunity to lead this project and as I learn more about federated learning, I has gradually recognized its importance and been fascinated by it. Because federated learning is essentially a collaborative framework with humans in the loop1, subject to that individual-level data cannot be shared and pooled, a privacy-preserving and statistically valid federated method is a necessary but not sufficient condition for a successful implementation of federated analysis in the real world. Engineering efforts are also needed to streamline the coordination and to accelerate intermediate information exchange."
+  },
+  {
+    "objectID": "blog/12-20-2026-Blog3/index.html#footnotes",
+    "href": "blog/12-20-2026-Blog3/index.html#footnotes",
+    "title": "Real-World Federated Survival Analysis on HIV Epidemiology",
+    "section": "Footnotes",
+    "text": "Footnotes\n\n\nCurrently, I resist an alternative idea of “(AI) agents in the loop”.↩︎"
   },
   {
     "objectID": "blog/08-08-2024-Blog2/index.html",
@@ -39,6 +53,6 @@
     "href": "blogs.html",
     "title": "Blog",
     "section": "",
-    "text": "Implement Bayesian Inference using Stan in R\n\n\n\n\n\n\nBayesian Statistics\n\n\nStan\n\n\nR\n\n\n\nHere, Stan is a probabilistic programming language written in C++ not the song by Eminem that I really like.\n\n\n\n\n\nAug 8, 2024\n\n\nKaixing Liu\n\n\n\n\n\n\n\n\n\n\n\n\nSet up NIGHT MODE for your RStudio\n\n\n\n\n\n\nRStudio\n\n\n\nYou will not be flashed when coding in the middle night with this NIGHT MODE.\n\n\n\n\n\nAug 6, 2024\n\n\nKaixing Liu\n\n\n\n\n\n\nNo matching items"
+    "text": "Real-World Federated Survival Analysis on HIV Epidemiology\n\n\n\n\n\n\nFederated Learning\n\n\nSurvival Analysis\n\n\nCollaboration\n\n\n\nThis is a short story of my 1st first-authored paper. And I am feeling good :) to own something.\n\n\n\n\n\nDec 20, 2026\n\n\nKaixing Liu\n\n\n\n\n\n\n\n\n\n\n\n\nImplement Bayesian Inference using Stan in R\n\n\n\n\n\n\nBayesian Statistics\n\n\nStan\n\n\nR\n\n\n\nHere, Stan is a probabilistic programming language written in C++ not the song by Eminem that I really like.\n\n\n\n\n\nAug 8, 2024\n\n\nKaixing Liu\n\n\n\n\n\n\n\n\n\n\n\n\nSet up NIGHT MODE for your RStudio\n\n\n\n\n\n\nRStudio\n\n\n\nYou will not be flashed when coding in the middle night with this NIGHT MODE.\n\n\n\n\n\nAug 6, 2024\n\n\nKaixing Liu\n\n\n\n\n\n\nNo matching items"
   }
 ]
