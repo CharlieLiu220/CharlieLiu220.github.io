@@ -175,7 +175,7 @@ div.csl-indent {
       <div>
       <div class="quarto-title-meta-heading">Modified</div>
       <div class="quarto-title-meta-contents">
-        <p class="date-modified">December 20, 2026</p>
+        <p class="date-modified">December 22, 2026</p>
       </div>
     </div>
       
@@ -204,7 +204,7 @@ div.csl-indent {
 
 
 
-<p>This is about my first <a href="https://doi.org/10.1093/aje/kwag316">published first-authored paper</a> of a fun and inherently collaborative project. It is not that I became interested in federated learning first and then started working on this project. Instead, I was offered an opportunity to lead this project and as I learn more about federated learning, I have gradually recognized its importance and been fascinated by it. Because federated learning is essentially a collaborative framework with humans in the loop<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, subject to that individual-level data cannot be shared and pooled, a privacy-preserving and statistically valid federated method is a necessary but not sufficient condition for a successful implementation of federated analysis in the real world. Engineering efforts are also needed to streamline the coordination and to accelerate intermediate information exchange.</p>
+<p>This is about my first <a href="https://doi.org/10.1093/aje/kwag316">published first-authored paper</a> of a fun and inherently collaborative project. It is not that I became interested in federated learning first and then started working on this project. Instead, I was offered an opportunity to lead this project and as I learned more about federated learning, I gradually recognized its importance and have been fascinated by it. Because federated learning is essentially a collaborative framework with humans in the loop<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, subject to that individual-level data cannot be shared and pooled, a privacy-preserving and statistically valid federated method is a necessary but not sufficient condition for a successful implementation of federated analysis in the real world. Engineering efforts are also needed to streamline the coordination and to accelerate intermediate information exchange.</p>
 <section id="background" class="level3">
 <h3 class="anchored" data-anchor-id="background">Background</h3>
 <p>In a multi-site study, it is often the case that individual participant data (IPD) from each site will be pooled together (in a central server) to support analytical tasks for scientific investigation. However, the reality facing us is that it is getting more difficult, if not impossible, to share IPD across sites due to privacy concerns and regulatory complexities. Federated learning has emerged as a solution to approximating a centralized analysis of the pooled data without sharing IPD.</p>
@@ -233,11 +233,11 @@ Meta-Analysis is a conventional and widely accepted method to synthesize results
 </section>
 <section id="results" class="level3">
 <h3 class="anchored" data-anchor-id="results">Results</h3>
-<p>It shows in <strong>Figure 1</strong> that the federated estimates of the overall CIF exactly match those in the centralized analysis. As for the Cox regression, the federated analysis closely aligns with the centralized analysis, from which meta-analysis via a fixed-effects model produces several obvious deviation, such as the coefficient for PI in analysis of virologic failure and that for Male-Other in analysis of major regimen change.</p>
+<p><strong>Figure 1</strong> shows that the federated estimates of the overall CIF exactly match those in the centralized analysis. As for the Cox regression, the federated analysis closely aligns with the centralized analysis, from which meta-analysis via a fixed-effects model produces several obvious deviations, such as the coefficient for PI in analysis of virologic failure and that for Male-Other in analysis of major regimen change.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="submission-unadjusted-CIF.png" class="img-fluid figure-img"></p>
-<figcaption><strong>Figure 1.</strong> Plots of cumulative incidence functions for each primary outcome: three data contributing sites (<em>Brazi</em>l, <em>Chile</em>, and <em>Mexico</em>) were included in this study; ‘overall’ means results based on all sites while ‘local’ refers to results based on individual participant data at corresponding site only.</figcaption>
+<figcaption><strong>Figure 1.</strong> Plots of cumulative incidence functions for each primary outcome: three data contributing sites (<em>Brazil</em>, <em>Chile</em>, and <em>Mexico</em>) were included in this study; ‘overall’ means results based on all sites while ‘local’ refers to results based on individual participant data at corresponding site only.</figcaption>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -251,7 +251,7 @@ Meta-Analysis is a conventional and widely accepted method to synthesize results
 <h3 class="anchored" data-anchor-id="lessons-we-learned-from-implementing-federated-analysis">Lessons We Learned from Implementing Federated Analysis</h3>
 <ol type="1">
 <li><p>Different analysts have different computational environments in terms of different operating systems and different versions of software (R statistical software and R package).</p>
-<p>We shared a R script to check R packages’ versions and automatically install required ones if needed. Docker may be considered in the future to prepare the same computational environment across sites.</p></li>
+<p>We shared an R script to check R packages’ versions and automatically install required ones if needed. Docker may be considered in the future to prepare the same computational environment across sites.</p></li>
 <li><p>Analysts participating in this study may not be familiar with the technical details of the federated methods.</p>
 <p>We introduced the federated methods to our collaborators, prepared site-specific protocols for implementation of federated analysis, and broadcasted a demonstration video of how each step of the federated analysis was executed.</p></li>
 <li><p>The federated stratified Cox regression algorithm we adopted in this study required a participant site to be the lead site and two rounds of information exchange. Thus, intermediate information exchange necessitates coordination.</p>
