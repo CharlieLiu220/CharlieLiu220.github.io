@@ -4,6 +4,7 @@ project:
   pre-render: scripts/travel-photos.R # prepares the photos for the Travel page
   resources:
     - assets/
+    - google*.html # shows Google Search Console that this site is mine
 
 website:
   title: "Kaixing Liu"
