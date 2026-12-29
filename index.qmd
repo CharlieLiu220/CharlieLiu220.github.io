@@ -3,7 +3,9 @@ pagetitle: "Kaixing Liu 刘开星"
 title-block-style: none
 toc: false
 section-divs: false
-include-after-body: assets/home/figure.html
+include-after-body:
+  - assets/home/figure.html
+  - assets/home/name.html
 ---
 
 :::: hero

@@ -1,0 +1,19 @@
+<!-- The speaker button beside the name on the Home page. It plays assets/home/name.mp3, only when clicked -->
+<script>
+{
+  const button = document.createElement("button");
+  const audio = new Audio("assets/home/name.mp3");
+  audio.preload = "none";
+  button.id = "say-name";
+  button.type = "button";
+  button.setAttribute("aria-label", "Play name pronunciation");
+  button.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path class="wave" d="M18.2 6.2a8.2 8.2 0 0 1 0 11.6"/></svg>';
+  button.addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(() => {});
+    else { audio.pause(); audio.currentTime = 0; }
+  });
+  const sync = () => button.classList.toggle("playing", !audio.paused && !audio.ended);
+  for (const event of ["play", "pause", "ended"]) audio.addEventListener(event, sync);
+  document.querySelector("#title-block-header h1").after(button);
+}
+</script>

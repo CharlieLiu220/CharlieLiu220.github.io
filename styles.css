@@ -23,6 +23,15 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 .hero h3 { font-size: 21px; margin: 0 0 8px; }
 .hero p { max-width: 62ch; }
 .hero p:last-child a { display: inline-block; margin-right: 1.2rem; padding: .3rem 0; }
+#title-block-header:has(#say-name) { display: flex; align-items: center; gap: 10px; }
+#title-block-header:has(#say-name) h1 { margin-bottom: 0; word-break: keep-all; }
+#say-name { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--technical); cursor: pointer; }
+#say-name:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+#say-name:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#say-name.playing .wave { animation: say-name .9s infinite; }
+#say-name.playing .wave + .wave { animation-delay: .2s; }
+@keyframes say-name { 50% { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { #say-name.playing .wave { animation: none; } }
 .words h2 { font-size: 28px; border: 0; margin: 2.2rem 0 14px; }
 #pause { position: fixed; right: 14px; bottom: 14px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 2px solid currentColor; background: var(--bs-body-bg); color: var(--bs-body-color); display: grid; place-items: center; padding: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { #figure { transition: none; } }
