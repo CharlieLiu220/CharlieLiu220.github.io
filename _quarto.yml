@@ -1,6 +1,7 @@
 project:
   type: website
   output-dir: docs
+  pre-render: scripts/travel-photos.R # prepares the photos for the Travel page
   resources:
     - assets/
 
@@ -13,6 +14,8 @@ website:
         text: Home
       - href: blogs.qmd
         text: Blog
+      - href: travel.qmd
+        text: Travel
 
 format:
   html:

@@ -6,3 +6,6 @@
 .quarto
 
 /.quarto/
+
+# original travel photos stay on this computer (they can hold GPS locations)
+/travel-photos/

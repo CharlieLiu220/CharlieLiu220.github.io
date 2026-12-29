@@ -305,8 +305,8 @@ function goose(x, y, d, t, graze, k = 1) { // Canada goose, d: which way it face
   c.restore();
 }
 function park(t) {
-  c.save(); c.translate(PARK, 0); tree(-215, .5); tree(385, .62); parthenon(130);
-  goose(-300, 0, 1, t, 0, .8); goose(-262, 0, -1, t, 1, .8); goose(300, 0, 1, t, 1, .8); c.restore();
+  c.save(); c.translate(PARK, 0); tree(-215, .5); tree(402, .62); c.save(); c.translate(150, 0); c.scale(1.32, 1.32); parthenon(0); c.restore();
+  goose(-300, 0, 1, t, 0, .8); goose(-262, 0, -1, t, 1, .8); goose(340, 0, 1, t, 1, .8); c.restore();
 }
 function flock(t) { // geese on the grass in front
   c.save(); c.translate(PARK, 0); goose(-360, 30, 1, t, 1); goose(-130, 26, 1, t, 0); goose(-88, 36, 1, t, 1); goose(150, 30, -1, t, 0); goose(196, 38, -1, t, 1, .95); goose(236, 28, 1, t, 0, .9); c.restore();
