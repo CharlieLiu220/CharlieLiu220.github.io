@@ -1,1 +1,85 @@
-/* css styles */
+/* Lora, the site's one font */
+@font-face { font-family: Lora; font-weight: 400; font-display: swap; src: url(assets/fonts/lora-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Lora; font-weight: 400; font-style: italic; font-display: swap; src: url(assets/fonts/lora-latin-400-italic.woff2) format("woff2"); }
+@font-face { font-family: Lora; font-weight: 600; font-display: swap; src: url(assets/fonts/lora-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Lora; font-weight: 700; font-display: swap; src: url(assets/fonts/lora-latin-700-normal.woff2) format("woff2"); }
+
+body { --line: #cfccc4; --soft: #6a6771; --technical: #1f5fae; --opinions: #a85a12; --reflections: #2f7a45; }
+body.quarto-dark { --line: #5d646b; --soft: #b5b3ae; --technical: #9cc7ff; --opinions: #f0b26e; --reflections: #8fd0a0; }
+
+/* navigation */
+.navbar-title { font-weight: 700; }
+.navbar .nav-link.active { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+/* long formulas scroll sideways on a phone */
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.callout-body-container { min-width: 0; overflow-x: auto; }
+
+/* ---- Home ---- */
+#figure { position: fixed; left: 0; bottom: 0; width: 100%; height: clamp(230px, 50vh, 500px); z-index: -1; pointer-events: none; transition: opacity .25s; }
+.figure-space { height: clamp(230px, 50vh, 500px); }
+.hero { min-height: calc(100vh - 90px); min-height: calc(100svh - 90px); }
+.hero h1 { font-size: clamp(34px, 5.4vw, 56px); line-height: 1.08; margin: clamp(8px, 4vh, 44px) 0 10px; }
+.hero h3 { font-size: 21px; margin: 0 0 8px; }
+.hero p { max-width: 62ch; }
+.hero p:last-child a { display: inline-block; margin-right: 1.2rem; padding: .3rem 0; }
+.words h2 { font-size: 28px; border: 0; margin: 2.2rem 0 14px; }
+#pause { position: fixed; right: 14px; bottom: 14px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 2px solid currentColor; background: var(--bs-body-bg); color: var(--bs-body-color); display: grid; place-items: center; padding: 0; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { #figure { transition: none; } }
+
+/* ---- Blog: timeline of posts ---- */
+.tag-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: .5rem 0 2rem; }
+.tag-filter[hidden] { display: none; }
+.tag-filter button { min-height: 40px; padding: 5px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+.tag-filter button:hover { border-color: currentColor; }
+.tag-filter button[aria-pressed=true] { border-color: var(--technical); color: var(--technical); }
+.blog-timeline { border-left: 2px solid var(--line); margin-left: 6px; padding-left: 24px; max-width: 46rem; }
+.blog-timeline article { position: relative; padding-bottom: 2rem; }
+.blog-timeline article::before { content: ""; position: absolute; left: -31px; top: .35rem; width: 12px; height: 12px; border-radius: 50%; background: var(--technical); }
+.post-date { font-size: .85rem; color: var(--soft); }
+h2.post-title { font-weight: 600; font-size: 1.3rem; line-height: 1.35; margin: 3px 0; padding: 0; border: 0; }
+.post-title a { font-weight: inherit; color: inherit; text-decoration: none; }
+.post-title a:hover { text-decoration: underline; }
+.post-description { margin: 0; color: var(--soft); }
+.post-tags { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: .85rem; }
+.post-tags span { display: inline-flex; align-items: center; gap: 6px; }
+.post-tags span:not(.topic)::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.post-tags .topic { padding: 0 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--soft); }
+.tag-technical { color: var(--technical); } .tag-opinions { color: var(--opinions); } .tag-reflections { color: var(--reflections); }
+
+/* ---- Home: education timeline and map ---- */
+.edu { --edu-line: #cfccc4; --edu-land: #eceae4; --edu-edge: #c4c0b6; --edu-active: rgba(0, 0, 0, .05);
+  display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; margin: 1rem 0 2rem; }
+.quarto-dark .edu { --edu-line: #5d646b; --edu-land: #3b4248; --edu-edge: #5d646b; --edu-active: rgba(255, 255, 255, .07); }
+
+.edu-stages { flex: 1 1 19rem; list-style: none; margin: 0; padding: 0; }
+.edu-stages li { position: relative; margin: 0; padding: 0 0 .5rem 1.5rem; }
+/* the vertical line, from the first dot to the last */
+.edu-stages li::before { content: ""; position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--edu-line); }
+.edu-stages li:first-child::before { top: 1.4rem; }
+.edu-stages li:last-child::before { bottom: auto; height: 1.4rem; }
+.edu-stages li::after { content: ""; position: absolute; left: 0; top: 1.05rem; width: 12px; height: 12px; border-radius: 50%; background: var(--school); }
+
+.edu-stage { display: flex; gap: .9rem; align-items: center; width: 100%; padding: .6rem .75rem; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.edu-stage:hover, .edu-stage[aria-pressed="true"] { background: var(--edu-active); }
+.edu-stage:focus-visible, .edu-all:focus-visible { outline: 2px solid var(--school, currentColor); outline-offset: 2px; }
+.edu-logo { flex: none; width: 76px; height: 76px; object-fit: contain; }
+.edu-text { min-width: 0; }
+.edu-text span { display: block; line-height: 1.35; }
+.edu-years { font-size: .85rem; opacity: .8; }
+.edu-school { font-size: 1.17rem; font-weight: 700; color: var(--school); }
+.edu-degree, .edu-city { font-size: .95rem; }
+.edu-city { opacity: .8; }
+.edu li, .edu .edu-pt { --school: var(--school-light); }
+.quarto-dark .edu li, .quarto-dark .edu .edu-pt { --school: var(--school-dark); }
+
+.edu-map { flex: 1.6 1 20rem; min-width: 0; }
+.edu-map svg { display: block; width: 100%; height: auto; overflow: hidden; border: 1px solid var(--edu-line); border-radius: 8px; }
+.edu-land { fill: var(--edu-land); stroke: var(--edu-edge); stroke-width: .7; }
+.edu-route { fill: none; stroke: currentColor; stroke-opacity: .55; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.edu-pt { cursor: pointer; }
+.edu-pt circle { fill: var(--school); }
+.edu-pt text { fill: currentColor; font-size: 13px; }
+.edu-all { margin-top: .5rem; padding: .25rem .7rem; border: 1px solid var(--edu-line); border-radius: 6px; background: transparent; color: inherit; font-size: .85rem; }
+@media (max-width: 600px) { .edu-pt text { font-size: 17px; } }

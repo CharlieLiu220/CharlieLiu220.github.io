@@ -1,0 +1,35 @@
+[
+  {
+    "years": "2023-",
+    "degree": "PhD in Biostatistics",
+    "school": "Vanderbilt University",
+    "city": "Nashville",
+    "lon": -86.78,
+    "lat": 36.16,
+    "logo": "logos/vanderbilt.png",
+    "color": "#B08E45",
+    "colorDark": "#CDB16E"
+  },
+  {
+    "years": "2018-2023",
+    "degree": "BS in Biological Science (minor in Economics and Statistics)",
+    "school": "Tsinghua University",
+    "city": "Beijing",
+    "lon": 116.4,
+    "lat": 39.9,
+    "logo": "logos/tsinghua.png",
+    "color": "#920783",
+    "colorDark": "#D77FCB"
+  },
+  {
+    "years": "2015-2018",
+    "degree": "High School",
+    "school": "The High School Attached to Hunan Normal University",
+    "city": "Changsha",
+    "lon": 112.94,
+    "lat": 28.23,
+    "logo": "logos/hnsdfz.png",
+    "color": "#028DA9",
+    "colorDark": "#028DA9"
+  }
+]

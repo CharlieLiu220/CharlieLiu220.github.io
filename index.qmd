@@ -1,33 +1,34 @@
 ---
-title: "Kaixing Liu 刘开星"
+pagetitle: "Kaixing Liu 刘开星"
+title-block-style: none
 toc: false
-image: MeWebsite.jpg
-about:
-  template: trestles
-  links: 
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/kaixing-liu-437b78244/?locale=en_US
-    - text: Email
-      href: mailto:kaixing.liu@Vanderbilt.Edu
+section-divs: false
+include-after-body: assets/home/figure.html
 ---
+
+:::: hero
+::: words
+# Kaixing Liu 刘开星 {.unnumbered .unlisted}
 
 ### Welcome to My Website!
 
 I am currently a **PhD Candidate** in the [Department of Biostatistics](https://www.vumc.org/biostatistics) at [Vanderbilt University](https://www.vanderbilt.edu/).
 
-### Education
+[LinkedIn](https://www.linkedin.com/in/kaixing-liu-437b78244/?locale=en_US) [Email](mailto:kaixing.liu@Vanderbilt.Edu)
+:::
+::::
 
-**PhD in Biostatistics**, 2023-2028 (expected), Vanderbilt University
+:::: words
+## Education
 
-**BS in Biological Science (minor in Economics and Statistics)**, 2018-2023, Tsinghua University
+::: {#education-timeline}
+:::
 
-**High School**, 2015-2018, The High School Attached to Hunan Normal Univeristy
+## Research
 
-### Research Interest
+**Causal Inference**: g-computation, semi-parametric theory & methods, etc.
 
-**Causal Inference**: g-computation, semi-parametric theory & methods and etc.
+**Federated Learning**: novel federated statistical methods.
 
-**Machine Learning and Deep Learning**
-
-**Fundamental Problems of Statistics** and **Data Visualization**
+**Distributional Regression**
+::::

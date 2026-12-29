@@ -4,7 +4,7 @@ description: "Here, Stan is a probabilistic programming language written in C++ 
 author:
   - name: Kaixing Liu
 date: 08-08-2024
-categories: [Bayesian Statistics, Stan, R] # self-defined categories
+categories: [technical, Bayesian Statistics, Stan, R] # self-defined categories
 draft: false # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
 format:
   html:

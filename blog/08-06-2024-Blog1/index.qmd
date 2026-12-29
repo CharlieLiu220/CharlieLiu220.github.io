@@ -4,7 +4,7 @@ description: "You will not be flashed when coding in the middle night with this 
 author:
   - name: Kaixing Liu
 date: 08-06-2024
-categories: [RStudio] # self-defined categories
+categories: [technical, RStudio] # self-defined categories
 image: Dark-Mode-Hero.jpg
 draft: false # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
 format:

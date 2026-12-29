@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Blog</title>
+<title>Blog – Kaixing Liu</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -41,8 +41,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-43df0d6f53b733b42d37fa7808e17715.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-76481863b1125759ba94b272d43c2cc2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-74c5ea3682cb7d652db43078775c8757.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0098cabe719746ef84f1a17888b0096a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-3ee6f5d26188f3e3d51e43184a89744b.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,9 +80,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-date','listing-title','listing-author','listing-image','listing-description','listing-categories',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
+      valueNames: ['listing-project','listing-website','listing-format','listing-editor','listing-language','listing-freeze','listing-title-block-banner','listing-title','listing-description','listing-author','listing-date','listing-date-modified','listing-categories','listing-draft','listing-resources','listing-bibliography','listing-path','listing-outputHref','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-date","listing-title","listing-author","listing-image","listing-description","listing-categories"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-editor","listing-language","listing-freeze","listing-title-block-banner","listing-title","listing-description","listing-author","listing-date","listing-date-modified","listing-categories","listing-draft","listing-resources","listing-bibliography","listing-path","listing-outputHref","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -149,11 +149,7 @@ window.Quarto = {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Home</span></a>
@@ -161,10 +157,6 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link active" href="./blogs.html" aria-current="page"> 
 <span class="menu-text">Blog</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./resources.html"> 
-<span class="menu-text">Resources I find Useful</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -178,11 +170,9 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(3)</span></div><div class="category" data-category="QmF5ZXNpYW4lMjBTdGF0aXN0aWNz">Bayesian Statistics <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Q29sbGFib3JhdGlvbg==">Collaboration <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RmVkZXJhdGVkJTIwTGVhcm5pbmc=">Federated Learning <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(1)</span></div><div class="category" data-category="UlN0dWRpbw==">RStudio <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3Rhbg==">Stan <span class="quarto-category-count">(1)</span></div><div class="category" data-category="U3Vydml2YWwlMjBBbmFseXNpcw==">Survival Analysis <span class="quarto-category-count">(1)</span></div></div></div>
+    
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -191,7 +181,7 @@ window.Quarto = {
 
 
 
-<div class="quarto-title-meta column-page-left">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -207,120 +197,61 @@ window.Quarto = {
 
 
 
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
-<div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="RmVkZXJhdGVkJTIwTGVhcm5pbmclMkNTdXJ2aXZhbCUyMEFuYWx5c2lzJTJDQ29sbGFib3JhdGlvbg==" data-listing-date-sort="1797746400000" data-listing-file-modified-sort="1797974553416" data-listing-date-modified-sort="1797919200000" data-listing-reading-time-sort="5" data-listing-word-count-sort="937">
-<div class="thumbnail">
-<p><a href="./blog/12-20-2026-Blog3/index.html" class="no-external"></a></p><a href="./blog/12-20-2026-Blog3/index.html" class="no-external">
-<p class="card-img-top"><img src="blog/12-20-2026-Blog3/submission-unadjusted-CIF.png"  class="thumbnail-image card-img"/></p>
-</a><p><a href="./blog/12-20-2026-Blog3/index.html" class="no-external"></a></p>
+<div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
+
+<div class="tag-filter" role="group" aria-label="Filter posts by tag" hidden="">
+<button type="button" data-tag="all" aria-pressed="true">all</button>
+<button type="button" data-tag="technical" aria-pressed="false">technical</button>
+<button type="button" data-tag="opinions" aria-pressed="false">opinions</button>
+<button type="button" data-tag="reflections" aria-pressed="false">reflections</button>
 </div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./blog/12-20-2026-Blog3/index.html" class="no-external">Real-World Federated Survival Analysis on HIV Epidemiology</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./blog/12-20-2026-Blog3/index.html" class="no-external"></a>
+<div class="blog-timeline">
+
+<article data-tags="[&quot;technical&quot;,&quot;reflections&quot;,&quot;Federated Learning&quot;,&quot;Survival Analysis&quot;,&quot;Collaboration&quot;]" data-index="0" data-categories="dGVjaG5pY2FsJTJDcmVmbGVjdGlvbnMlMkNGZWRlcmF0ZWQlMjBMZWFybmluZyUyQ1N1cnZpdmFsJTIwQW5hbHlzaXMlMkNDb2xsYWJvcmF0aW9u" data-listing-date-sort="1797746400000" data-listing-file-modified-sort="1798512638743" data-listing-date-modified-sort="1798437600000" data-listing-reading-time-sort="5" data-listing-word-count-sort="937">
+<div class="post-date">Dec 20, 2026</div>
+<h2 class="post-title no-anchor"><a href="./blog/12-20-2026-Blog3/index.html">Real-World Federated Survival Analysis on HIV Epidemiology</a></h2>
+<p class="post-description">This is a short story of my 1st first-authored paper. And I am feeling good :) to own something.</p>
+<div class="post-tags"><span class="tag-technical">technical</span><span class="tag-reflections">reflections</span><span class="topic">Federated Learning</span><span class="topic">Survival Analysis</span><span class="topic">Collaboration</span></div>
+</article>
+
+<article data-tags="[&quot;technical&quot;,&quot;Bayesian Statistics&quot;,&quot;Stan&quot;,&quot;R&quot;]" data-index="1" data-categories="dGVjaG5pY2FsJTJDQmF5ZXNpYW4lMjBTdGF0aXN0aWNzJTJDU3RhbiUyQ1I=" data-listing-date-sort="1723093200000" data-listing-file-modified-sort="1798512277943" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1883">
+<div class="post-date">Aug 8, 2024</div>
+<h2 class="post-title no-anchor"><a href="./blog/08-08-2024-Blog2/index.html">Implement Bayesian Inference using Stan in R</a></h2>
+<p class="post-description">Here, Stan is a probabilistic programming language written in C++ not the song by Eminem that I really like.</p>
+<div class="post-tags"><span class="tag-technical">technical</span><span class="topic">Bayesian Statistics</span><span class="topic">Stan</span><span class="topic">R</span></div>
+</article>
+
+<article data-tags="[&quot;technical&quot;,&quot;RStudio&quot;]" data-index="2" data-categories="dGVjaG5pY2FsJTJDUlN0dWRpbw==" data-listing-date-sort="1722920400000" data-listing-file-modified-sort="1798512277941" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="297">
+<div class="post-date">Aug 6, 2024</div>
+<h2 class="post-title no-anchor"><a href="./blog/08-06-2024-Blog1/index.html">Set up NIGHT MODE for your RStudio</a></h2>
+<p class="post-description">You will not be flashed when coding in the middle night with this NIGHT MODE.</p>
+<div class="post-tags"><span class="tag-technical">technical</span><span class="topic">RStudio</span></div>
+</article>
+
 </div>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('RmVkZXJhdGVkJTIwTGVhcm5pbmc='); return false;">
-Federated Learning
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('U3Vydml2YWwlMjBBbmFseXNpcw=='); return false;">
-Survival Analysis
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('Q29sbGFib3JhdGlvbg=='); return false;">
-Collaboration
-</div>
-</div>
-<div class="listing-description">
-<a href="./blog/12-20-2026-Blog3/index.html" class="no-external">This is a short story of my 1st first-authored paper. And I am feeling good :) to own something.</a>
-</div>
-</div>
-<div class="metadata">
-<a href="./blog/12-20-2026-Blog3/index.html" class="no-external">
-<div class="listing-date">
-Dec 20, 2026
-</div>
-<div class="listing-author">
-Kaixing Liu
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="1" data-categories="QmF5ZXNpYW4lMjBTdGF0aXN0aWNzJTJDU3RhbiUyQ1I=" data-listing-date-sort="1723093200000" data-listing-file-modified-sort="1742788779980" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1883">
-<div class="thumbnail">
-<p><a href="./blog/08-08-2024-Blog2/index.html" class="no-external"></a></p><a href="./blog/08-08-2024-Blog2/index.html" class="no-external">
-<p class="card-img-top"><img src="blog/08-08-2024-Blog2/index_files/figure-html/unnamed-chunk-4-1.png"  class="thumbnail-image card-img"/></p>
-</a><p><a href="./blog/08-08-2024-Blog2/index.html" class="no-external"></a></p>
-</div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./blog/08-08-2024-Blog2/index.html" class="no-external">Implement Bayesian Inference using Stan in R</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./blog/08-08-2024-Blog2/index.html" class="no-external"></a>
-</div>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('QmF5ZXNpYW4lMjBTdGF0aXN0aWNz'); return false;">
-Bayesian Statistics
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('U3Rhbg=='); return false;">
-Stan
-</div>
-<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">
-R
-</div>
-</div>
-<div class="listing-description">
-<a href="./blog/08-08-2024-Blog2/index.html" class="no-external">Here, Stan is a probabilistic programming language written in C++ not the song by Eminem that I really like.</a>
-</div>
-</div>
-<div class="metadata">
-<a href="./blog/08-08-2024-Blog2/index.html" class="no-external">
-<div class="listing-date">
-Aug 8, 2024
-</div>
-<div class="listing-author">
-Kaixing Liu
-</div>
-</a>
-</div>
-</div>
-<div class="quarto-post image-right" data-index="2" data-categories="UlN0dWRpbw==" data-listing-date-sort="1722920400000" data-listing-file-modified-sort="1722974371261" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="297">
-<div class="thumbnail">
-<p><a href="./blog/08-06-2024-Blog1/index.html" class="no-external"></a></p><a href="./blog/08-06-2024-Blog1/index.html" class="no-external">
-<p><img loading="lazy" src="./blog/08-06-2024-Blog1/Dark-Mode-Hero.jpg" class="thumbnail-image"></p>
-</a><p><a href="./blog/08-06-2024-Blog1/index.html" class="no-external"></a></p>
-</div>
-<div class="body">
-<h3 class="no-anchor listing-title">
-<a href="./blog/08-06-2024-Blog1/index.html" class="no-external">Set up NIGHT MODE for your RStudio</a>
-</h3>
-<div class="listing-subtitle">
-<a href="./blog/08-06-2024-Blog1/index.html" class="no-external"></a>
-</div>
-<div class="listing-categories">
-<div class="listing-category" onclick="window.quartoListingCategory('UlN0dWRpbw=='); return false;">
-RStudio
-</div>
-</div>
-<div class="listing-description">
-<a href="./blog/08-06-2024-Blog1/index.html" class="no-external">You will not be flashed when coding in the middle night with this NIGHT MODE.</a>
-</div>
-</div>
-<div class="metadata">
-<a href="./blog/08-06-2024-Blog1/index.html" class="no-external">
-<div class="listing-date">
-Aug 6, 2024
-</div>
-<div class="listing-author">
-Kaixing Liu
-</div>
-</a>
-</div>
-</div>
-</div>
+<p class="no-posts" role="status" hidden="">No posts with this tag yet</p>
+<script>
+{
+  window["quarto-listings"] ??= {}; // Quarto's own script looks for this
+  const bar = document.querySelector(".tag-filter"), posts = [...document.querySelectorAll(".blog-timeline article")];
+  const show = tag => {
+    if (![...bar.children].some(b => b.dataset.tag === tag)) tag = "all";
+    for (const b of bar.children) b.setAttribute("aria-pressed", b.dataset.tag === tag);
+    let n = 0;
+    for (const p of posts) { p.hidden = tag !== "all" && !JSON.parse(p.dataset.tags).includes(tag); n += !p.hidden; }
+    document.querySelector(".blog-timeline").hidden = !n;
+    document.querySelector(".no-posts").hidden = n > 0;
+  };
+  const fromAddress = () => show(location.hash.slice(1) || "all"); // blogs.html#technical opens that filter
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    history.replaceState(null, "", b.dataset.tag === "all" ? location.pathname : "#" + b.dataset.tag);
+    show(b.dataset.tag);
+  });
+  addEventListener("hashchange", fromAddress);
+  bar.hidden = false; fromAddress();
+}
+</script>
 <div class="listing-no-matching d-none">
 No matching items
 </div>

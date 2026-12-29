@@ -1,0 +1,43 @@
+```{=html}
+<%
+// The filter buttons. A post shows up under a button when its `categories` line has that word.
+// Any other category is shown in gray beside the tags.
+const TAGS = ["technical", "opinions", "reflections"];
+%>
+<div class="tag-filter" role="group" aria-label="Filter posts by tag" hidden>
+<% for (const t of ["all", ...TAGS]) { %><button type="button" data-tag="<%= t %>" aria-pressed="<%= t === "all" %>"><%= t %></button>
+<% } %></div>
+<div class="blog-timeline">
+<% for (const item of items) { const cats = item.categories || []; %>
+<article data-tags="<%- JSON.stringify(cats) %>" <%= metadataAttrs(item) %>>
+<div class="post-date"><%= item.date %></div>
+<h2 class="post-title no-anchor"><a href="<%- item.path %>"><%= item.title %></a></h2>
+<% if (item.description) { %><p class="post-description"><%= item.description %></p><% } %>
+<div class="post-tags"><% for (const t of TAGS.filter(t => cats.includes(t))) { %><span class="tag-<%= t %>"><%= t %></span><% } %><% for (const c of cats.filter(c => !TAGS.includes(c))) { %><span class="topic"><%- c %></span><% } %></div>
+</article>
+<% } %>
+</div>
+<p class="no-posts" role="status" hidden>No posts with this tag yet</p>
+<script>
+{
+  window["quarto-listings"] ??= {}; // Quarto's own script looks for this
+  const bar = document.querySelector(".tag-filter"), posts = [...document.querySelectorAll(".blog-timeline article")];
+  const show = tag => {
+    if (![...bar.children].some(b => b.dataset.tag === tag)) tag = "all";
+    for (const b of bar.children) b.setAttribute("aria-pressed", b.dataset.tag === tag);
+    let n = 0;
+    for (const p of posts) { p.hidden = tag !== "all" && !JSON.parse(p.dataset.tags).includes(tag); n += !p.hidden; }
+    document.querySelector(".blog-timeline").hidden = !n;
+    document.querySelector(".no-posts").hidden = n > 0;
+  };
+  const fromAddress = () => show(location.hash.slice(1) || "all"); // blogs.html#technical opens that filter
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    history.replaceState(null, "", b.dataset.tag === "all" ? location.pathname : "#" + b.dataset.tag);
+    show(b.dataset.tag);
+  });
+  addEventListener("hashchange", fromAddress);
+  bar.hidden = false; fromAddress();
+}
+</script>
+```

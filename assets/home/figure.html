@@ -1,0 +1,26 @@
+<!-- The animated figure behind the Home page, its pause button, and the education timeline -->
+<div class="figure-space"></div>
+<canvas id="figure" aria-hidden="true"></canvas>
+<button id="pause" type="button"></button>
+<script src="assets/education/d3.min.js"></script>
+<script src="assets/education/topojson-client.min.js"></script>
+<script src="assets/education/timeline.js"></script>
+<script>
+{ // tell the drawing which theme is on
+  const sync = () => document.documentElement.dataset.theme = document.body.classList.contains("quarto-dark") ? "dark" : "light";
+  const bodyWatch = new MutationObserver(sync);
+  sync(); bodyWatch.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+}
+</script>
+<script src="assets/home/figure.js"></script>
+<script>
+{
+  const pause = document.getElementById("pause");
+  const icon = () => {
+    pause.innerHTML = '<svg width="16" height="16" aria-hidden="true"><path d="' + (figure.playing ? "M2 1h4v14H2zM10 1h4v14h-4z" : "M3 1l12 7-12 7z") + '" fill="currentColor"/></svg>';
+    pause.setAttribute("aria-label", figure.playing ? "Pause animation" : "Play animation");
+  };
+  pause.addEventListener("click", () => { figure.play(!figure.playing); icon(); });
+  icon();
+}
+</script>

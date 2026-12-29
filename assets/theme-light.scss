@@ -1,0 +1,18 @@
+/*-- scss:defaults --*/
+$body-bg: #ffffff;
+$body-color: #2b2a33;
+$link-color: #1f5fae;
+$primary: #1f5fae;
+$font-family-sans-serif: Lora, Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+$headings-font-weight: 600;
+$font-size-root: 17px;
+$navbar-bg: $body-bg;
+$navbar-fg: $body-color;
+$navbar-hl: $body-color;
+$link-decoration: underline;
+$code-bg: rgba($body-color, .06);
+$code-color: $body-color;
+$footer-border: false;
+
+/*-- scss:rules --*/
+.navbar { border-bottom: 0; }

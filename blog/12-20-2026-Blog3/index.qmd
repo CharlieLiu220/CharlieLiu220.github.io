@@ -5,7 +5,7 @@ author:
   - name: Kaixing Liu
 date: 12-20-2026
 date-modified: today
-categories: [Federated Learning, Survival Analysis, Collaboration] # self-defined categories
+categories: [technical, reflections, Federated Learning, Survival Analysis, Collaboration] # self-defined categories
 draft: false # setting this to `true` will prevent your post from appearing on your listing page until you're ready!
 format:
   html:

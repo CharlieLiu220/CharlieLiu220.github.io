@@ -1,25 +1,26 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    - assets/
 
 website:
+  title: "Kaixing Liu"
   navbar:
     title: "Kaixing Liu"
-    left:
-      - about.qmd
+    right:
       - href: index.qmd
         text: Home
-      - blogs.qmd
-      - resources.qmd
+      - href: blogs.qmd
+        text: Blog
 
 format:
   html:
     theme:
-      light: sandstone
-      dark: slate
+      light: assets/theme-light.scss
+      dark: assets/theme-dark.scss
     css: styles.css
     toc: true
     page-layout: full
 
 editor: visual
-
