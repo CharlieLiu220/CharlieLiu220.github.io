@@ -1,0 +1,15 @@
+---
+title: "? Generative AI" # the menu uses this title too, so change the name here only
+toc: false
+listing:
+  contents: generative-ai # every mini project folder in `generative-ai` shows up on this page
+  template: assets/ai-projects.ejs # the cards
+  sort: "date desc"
+  page-size: 1000 # show every project on one page
+---
+
+::: ai-intro
+*ChatGPT* came out right around the time I was submitting most of my graduate applications in December 2022. I, like many, was amazed by how *ChatGPT* could converse with us in a totally different way from how ordinary chatbots on websites did. At the same time, we laughed at how it miscalculated one plus one, generated fake references, and so on. During the first two years of my PhD training (ie, fall 2023 to spring 2025), I did coursework and research the old-fashioned way and used *ChatGPT* mainly for conversation. Around May 2025, I used *ChatGPT* to understand and debug a repository of Python code, but it was just not that good at coding.
+
+Artificial intelligence tools based on large language models, such as *ChatGPT*, *Claude*, and *Gemini*, have been evolving at a very fast pace, especially in 2026. Now (December 2026), generative AI can do many things that humans can do, and in many respects it does them even better. Every time a new (or a new version of) large language model comes out, its performance on benchmarks is released. However, it is not easy to judge its capability based on scores alone. **Therefore, I am starting this project to record and explore, through specific tasks, how generative AI provides solutions and how we can work with it effectively and responsibly.**
+:::

@@ -19,6 +19,7 @@ website:
         text: Home
       - href: blogs.qmd
         text: Blog
+      - href: generative-ai.qmd # named by the title in that file
       - href: travel.qmd
         text: Travel
 

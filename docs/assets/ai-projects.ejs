@@ -1,0 +1,165 @@
+```{=html}
+<%
+// The words that can stand in for the "?" in the page's title. A project shows up under a word
+// when its `categories` line has that word. Any other category is shown in gray on the card.
+// Each word's color is set in styles.css (look for "ai-word").
+const WORDS = ["versus", "with", "by"];
+%>
+<div class="ai-tools" hidden>
+<div class="tag-filter" role="group" aria-label="Filter projects">
+<% for (const w of ["all", ...WORDS]) { %><button type="button" data-tag="<%= w %>" aria-pressed="<%= w === "all" %>"><%= w %></button>
+<% } %></div>
+<button type="button" class="ai-spread">Spread out</button>
+</div>
+<div class="ai-projects">
+<% for (const item of items) { const cats = item.categories || []; %>
+<a class="ai-card" href="<%- item.path %>" draggable="false" data-words="<%- JSON.stringify(cats) %>" <%= metadataAttrs(item) %>>
+<span class="post-date"><%= item.date %></span>
+<h2 class="ai-title no-anchor"><%= item.title %></h2>
+<% if (item.description) { %><span class="ai-about"><%= item.description %></span><% } %>
+<span class="post-tags"><% for (const w of WORDS.filter(w => cats.includes(w))) { %><span class="ai-word" data-word="<%= w %>"><%= w %></span><% } %><% for (const c of cats.filter(c => !WORDS.includes(c))) { %><span class="topic"><%- c %></span><% } %></span>
+</a>
+<% } %>
+</div>
+<div class="ai-steps" hidden><button type="button" aria-label="Previous project">←</button><span role="status"></span><button type="button" aria-label="Next project">→</button></div>
+<p class="no-projects" role="status" hidden>No projects yet</p>
+<script>
+{
+  window["quarto-listings"] ??= {}; // Quarto's own script looks for this
+  // (no backtick strings with a dollar sign and braces here: Quarto would try to fill them in itself)
+  const $ = s => document.querySelector(s);
+  const bar = $(".tag-filter"), stage = $(".ai-projects"), steps = $(".ai-steps"), spreadButton = $(".ai-spread");
+  const [prevButton, count, nextButton] = steps.children;
+  const words = [...bar.children].map(b => b.dataset.tag).filter(w => w !== "all");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- the title: turn the "?" at its start into a blank that the words can fill ---- */
+  const title = $("h1.title"), blank = document.createElement("span");
+  if (title?.textContent.trim().startsWith("?")) {
+    blank.className = "ai-blank";
+    for (const w of ["?", ...words]) {
+      const s = document.createElement("span");
+      s.textContent = w;
+      if (w !== "?") { s.className = "ai-word"; s.dataset.word = w; }
+      blank.append(s);
+    }
+    title.replaceChildren(blank, " " + title.textContent.trim().slice(1).trim());
+  }
+  const fill = word => { for (const s of blank.children) s.classList.toggle("on", s.textContent === word); };
+  let timers = [];
+
+  /* ---- the cards: a pile to flick through, or spread out to see every project ---- */
+  const all = [...stage.querySelectorAll(".ai-card")];
+  let cards = all, order = [...all], spread = false, moving = false, pileX = 0, pileY = 50;
+  for (const c of all) c.tilt = Math.random() * 8 - 4;
+  const put = (c, x, y, turn = 0) => { c.style.transform = "translate(" + x + "px, " + y + "px) rotate(" + turn + "deg)"; };
+  const lay = () => {
+    const W = stage.clientWidth, gap = 16, cols = Math.max(2, Math.floor((W + gap) / (230 + gap)));
+    const w = spread ? (W - gap * (cols - 1)) / cols : Math.min(400, W * .84), h = spread ? 146 : 300;
+    pileX = (W - w) / 2 - 12;
+    stage.style.height = !cards.length ? "0" : spread ? Math.ceil(cards.length / cols) * (h + gap) + "px" : "440px";
+    (spread ? cards : order).forEach((c, i) => {
+      const d = Math.min(i, 5);
+      c.classList.toggle("small", spread);
+      c.classList.toggle("top", !spread && !i);
+      c.inert = !spread && i > 0;
+      Object.assign(c.style, { width: w + "px", height: h + "px", opacity: !spread && i > 5 ? 0 : 1, zIndex: Math.max(1, 99 - i) });
+      if (spread) put(c, i % cols * (w + gap), Math.floor(i / cols) * (h + gap));
+      else put(c, pileX + d * 7, pileY + d * 7, i ? c.tilt : 0);
+    });
+    count.textContent = spread ? "" : cards.indexOf(order[0]) + 1 + " of " + cards.length;
+    steps.hidden = spread || cards.length < 2;
+    spreadButton.hidden = all.length < 2;
+    spreadButton.textContent = spread ? "Stack up" : "Spread out";
+  };
+  const fly = (c, dx) => put(c, pileX + dx, pileY - 20, dx / 22);
+  const far = () => Math.min(460, innerWidth * .8);
+  const next = (side = 1) => { // the top card flies off and goes to the back of the pile
+    if (spread || moving || order.length < 2) return;
+    if (still) { order.push(order.shift()); return lay(); }
+    moving = true;
+    fly(order[0], side * far());
+    setTimeout(() => { moving = false; order.push(order.shift()); lay(); }, 260);
+  };
+  const back = () => {
+    if (spread || moving || order.length < 2) return;
+    const c = order.pop();
+    order.unshift(c);
+    if (!still) {
+      Object.assign(c.style, { transition: "none", zIndex: 100, opacity: 1 });
+      fly(c, -far());
+      c.offsetWidth; // lets the browser place the card before it moves
+      c.style.transition = "";
+    }
+    lay();
+  };
+  for (const c of all) { // drag the top card away, or click it to open the project
+    let from = null, dx = 0;
+    c.addEventListener("pointerdown", e => {
+      dx = 0;
+      if (spread || moving || e.button || c !== order[0]) return;
+      from = e.clientX;
+    });
+    c.addEventListener("pointermove", e => {
+      if (from === null) return;
+      dx = e.clientX - from;
+      if (Math.abs(dx) < 5 && !c.classList.contains("drag")) return;
+      if (!c.classList.contains("drag")) { c.classList.add("drag"); c.setPointerCapture(e.pointerId); }
+      put(c, pileX + dx, pileY, dx / 22);
+    });
+    const drop = e => {
+      if (from === null) return;
+      from = null;
+      c.classList.remove("drag");
+      if (e.type === "pointerup" && Math.abs(dx) > 80) next(Math.sign(dx)); else lay();
+    };
+    c.addEventListener("pointerup", drop);
+    c.addEventListener("pointercancel", drop);
+    c.addEventListener("pointerleave", e => { if (!c.classList.contains("drag")) from = null; });
+    c.addEventListener("click", e => { if (Math.abs(dx) >= 5) e.preventDefault(); dx = 0; });
+  }
+  prevButton.addEventListener("click", back);
+  nextButton.addEventListener("click", () => next());
+  addEventListener("keydown", e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest("input, textarea, [role=dialog]")) return;
+    if (e.key === "ArrowRight") next();
+    if (e.key === "ArrowLeft") back();
+  });
+  spreadButton.addEventListener("click", () => {
+    if (moving) return;
+    spread = !spread;
+    cards.forEach((c, i) => { c.style.transitionDelay = still ? "" : Math.min(i, 14) * 22 + "ms"; });
+    lay();
+    setTimeout(() => { for (const c of all) c.style.transitionDelay = ""; }, 900);
+  });
+
+  /* ---- the filter buttons ---- */
+  const show = word => {
+    if (!words.includes(word)) word = "all";
+    for (const b of bar.children) b.setAttribute("aria-pressed", b.dataset.tag === word);
+    for (const c of all) c.hidden = word !== "all" && !JSON.parse(c.dataset.words).includes(word);
+    cards = all.filter(c => !c.hidden);
+    order = [...cards];
+    lay();
+    $(".no-projects").hidden = cards.length > 0;
+    timers.forEach(clearTimeout);
+    fill(word === "all" ? "?" : word);
+    return word;
+  };
+  const fromAddress = () => show(location.hash.slice(1)); // generative-ai.html#with opens that filter
+  bar.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || moving) return;
+    history.replaceState(null, "", b.dataset.tag === "all" ? location.pathname : "#" + b.dataset.tag);
+    show(b.dataset.tag);
+  });
+  addEventListener("hashchange", fromAddress);
+
+  $(".ai-tools").hidden = false;
+  stage.classList.add("live");
+  // when the page opens, the blank goes through the words once and ends on "?"
+  if (fromAddress() === "all" && !still) timers = [...words, "?"].map((w, i) => setTimeout(fill, 1300 * (i + 1), w));
+  let width = stage.clientWidth;
+  new ResizeObserver(() => { if (stage.clientWidth !== width) { width = stage.clientWidth; lay(); } }).observe(stage);
+}
+</script>
+```

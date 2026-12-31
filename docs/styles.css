@@ -139,3 +139,43 @@ h2.post-title { font-weight: 600; font-size: 1.3rem; line-height: 1.35; margin: 
 .travel-where { margin-right: auto; font-weight: 600; } .travel-count { color: var(--t-soft); margin-right: 8px; }
 .travel-bar button { min-width: 44px; height: 44px; padding: 0 12px; border: 1px solid var(--t-line); border-radius: 8px; background: none; }
 @media (prefers-reduced-motion: reduce) { .travel-print { animation: none; transition: none; } }
+
+/* ---- Generative AI: pile of mini projects, responses side by side ---- */
+.ai-word { color: var(--technical); font-weight: 600; }
+.ai-word[data-word="with"] { color: var(--reflections); }
+.ai-word[data-word="by"] { color: var(--opinions); }
+.ai-blank { display: inline-grid; justify-items: center; padding: 0 .15em; border-bottom: 3px solid var(--bs-body-color); }
+.ai-blank span { grid-area: 1 / 1; visibility: hidden; opacity: 0; transform: translateY(.3em); transition: opacity .3s, transform .3s; }
+.ai-blank .on { visibility: visible; opacity: 1; transform: none; }
+.ai-intro { max-width: 46rem; margin: 0 0 1.5rem; }
+.ai-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: flex-start; margin: .5rem 0 1.25rem; }
+.ai-tools .tag-filter { margin: 0; }
+.ai-spread, .ai-steps button { min-width: 44px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: none; color: inherit; font-size: .9rem; }
+.ai-spread:hover, .ai-steps button:hover { border-color: currentColor; }
+.ai-steps { display: flex; gap: 10px; align-items: center; justify-content: center; margin-bottom: 2rem; color: var(--soft); font-size: .9rem; }
+.ai-steps button { color: var(--bs-body-color); }
+.ai-tools[hidden], .ai-steps[hidden], .ai-spread[hidden], .ai-card[hidden] { display: none; }
+.ai-projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 16px; }
+.ai-projects.live { display: block; position: relative; isolation: isolate; transition: height .5s; }
+body:has(.ai-projects) { overflow-x: clip; } /* a card may fly past the edge of the screen */
+.ai-card { display: flex; flex-direction: column; padding: 24px 26px; border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--bs-body-bg); }
+.ai-card, .ai-card:hover { color: var(--bs-body-color); text-decoration: none; }
+.live .ai-card { position: absolute; left: 0; top: 0; box-shadow: 0 8px 24px rgb(0 0 0 / .13); touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transition: transform .5s cubic-bezier(.3, 1.1, .5, 1), width .5s, height .5s, opacity .3s, box-shadow .3s; }
+.ai-card.top { cursor: grab; }
+.live .ai-card.drag { transition: none; cursor: grabbing; }
+.ai-card:focus-visible { outline: 3px solid var(--technical); outline-offset: 3px; }
+h2.ai-title { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; flex: none; overflow: hidden; margin: 6px 0 8px; padding: 0; border: 0; font-size: 1.45rem; line-height: 1.25; transition: font-size .5s; }
+.ai-about { min-height: 0; overflow: hidden; }
+.ai-card .post-tags { flex: none; margin-top: auto; padding-top: 8px; }
+.ai-card .ai-word::before { display: none; }
+.live .ai-card.small { padding: 14px 16px; touch-action: auto; box-shadow: 0 2px 8px rgb(0 0 0 / .08); }
+.ai-card.small:hover { border-color: currentColor; box-shadow: 0 8px 20px rgb(0 0 0 / .16); }
+.small .ai-title { margin: 3px 0; font-size: 1rem; -webkit-line-clamp: 3; }
+.small .ai-about, .small .topic { display: none; }
+.responses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 20px; margin: 1rem 0 2rem; }
+.response { --who: var(--opinions); min-width: 0; padding: 14px 18px; border: 1px solid var(--line); border-top: 4px solid var(--who); border-radius: 8px; overflow-wrap: break-word; }
+.response.mine { --who: var(--technical); }
+.response::before { content: attr(data-by); display: block; margin-bottom: 8px; font-weight: 700; color: var(--who); }
+.response > :last-child { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .ai-blank span, .live .ai-card, .ai-title, .ai-projects.live { transition: none; } }

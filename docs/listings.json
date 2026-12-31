@@ -6,5 +6,11 @@
       "/blog/08-08-2024-Blog2/index.html",
       "/blog/08-06-2024-Blog1/index.html"
     ]
+  },
+  {
+    "listing": "/generative-ai.html",
+    "items": [
+      "/generative-ai/comment-paper/index.html"
+    ]
   }
 ]

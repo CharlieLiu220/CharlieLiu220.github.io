@@ -1,0 +1,51 @@
+---
+title: "PLACEHOLDER title"
+description: "PLACEHOLDER description"
+author:
+  - name: Kaixing Liu
+date: 2026-12-30 # the newest date is listed first
+categories: [versus, PLACEHOLDER model A, PLACEHOLDER model B] # keep "versus" or change it to "with" or "by"; then the AI models
+---
+
+<!--
+To start a mini project: copy this folder, rename the copy (no underscore at the start,
+for example generative-ai/my-project), and replace every PLACEHOLDER.
+Folders that start with an underscore are never published.
+Pictures, code and formulas work as in a blog post.
+-->
+
+## Task
+
+PLACEHOLDER task
+
+<!-- One section per date. To try the task again later, copy a whole section and change the date. -->
+
+## 2026-12-30
+
+:::: responses
+::: {.response .mine by="Kaixing"}
+PLACEHOLDER response
+:::
+
+::: {.response by="PLACEHOLDER model A"}
+PLACEHOLDER response
+:::
+::::
+
+## 2027-06-30
+
+<!-- Any number of responses can sit in one section. -->
+
+:::: responses
+::: {.response .mine by="Kaixing"}
+PLACEHOLDER response
+:::
+
+::: {.response by="PLACEHOLDER model A"}
+PLACEHOLDER response
+:::
+
+::: {.response by="PLACEHOLDER model B"}
+PLACEHOLDER response
+:::
+::::

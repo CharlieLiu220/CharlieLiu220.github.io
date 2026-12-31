@@ -1,0 +1,62 @@
+---
+title: "Read a Paper"
+description: "Provide descriptive and interpretive comments with no more than 120 words."
+author:
+  - name: Kaixing Liu
+date: 2026-12-31 # the newest date is listed first
+categories: [versus, Claude Opus 5.6, ChatGPT 6.2] # keep "versus" or change it to "with" or "by"; then the AI models
+---
+
+```{=html}
+<!--
+To start a mini project: copy this folder, rename the copy (no underscore at the start,
+for example generative-ai/my-project), and replace every PLACEHOLDER.
+Folders that start with an underscore are never published.
+Pictures, code and formulas work as in a blog post.
+-->
+```
+
+## Task
+
+Read a paper titled [*Artificial intelligence tools expand scientists’ impact but contract science’s focus*](https://doi.org/10.1038/s41586-025-09922-y) published by *Nature* in January 2026. Summarize it descriptively and interpretively and keep it to 120 words or less.
+
+*Claude by Anthropic* and I executed this task. *ChatGPT* was asked to tell which one is written by a human.
+
+<!-- One section per date. To try the task again later, copy a whole section and change the date. -->
+
+## 2026-12-30
+
+::::: responses
+::: {.response .mine by="Kaixing"}
+This article conducted a large-scale empirical study of the effect of AI adoption on individual researchers and the collective science community regarding natural sciences. It found that adopting AI is associated with publishing more papers and becoming a research project leader more quickly for an individual researcher. On the other hand, more AI adoption displays a narrower collective knowledge extent, more clustering in research topics, and less follow-up engagement. This conflict implies that augmenting research by AI could improve a researcher’s career possibly at the cost of narrowing research focus and less engagement in the science community. It deserves noting that AI considered in this work include machine learning, deep learning, and recent generative AI.
+:::
+
+::: {.response by="Claude Opus 5.6"}
+Hao et al. portray AI as reshaping not only how scientists work but also what science attends to. Tracing 41.3 million natural-science papers from 1980 to 2025, they find that AI adopters publish more, are cited more, and lead projects sooner, while AI-augmented research as a whole clusters within narrower topical territory and prompts less engagement among follow-on papers.
+
+I read this as a collective-action problem: choices that reward individuals may jointly impoverish exploration. AI resembles a streetlight, drawing researchers towards questions already illuminated by abundant data and leaving data-poor ones in shadow. The article thus reframes the debate: what matters is not simply whether AI accelerates science, but in which direction, and who will pursue the questions it cannot yet help answer.
+:::
+:::::
+
+## Comment by ChatGPT
+
+:::: responses
+::: {.response by="ChatGPT 6.2"}
+My guess is **(1) human-written and (2) AI-generated**.
+
+| Aspect   | Piece (1)                    | Piece (2)                         |
+|----------------|--------------------------|-------------------------------|
+| Style    | Functional, slightly uneven  | Polished, rhetorically balanced   |
+| Purpose  | Recording knowledge          | Communicating insights            |
+| Language | Literal, repetitive          | Metaphorical, sophisticated       |
+| Analysis | Descriptive and interpretive | Interpretive and reflective       |
+| Emphasis | Findings and research scope  | Broader intellectual implications |
+| Ending   | Factual clarification        | Thought-provoking conclusion      |
+
+Piece (1) resembles authentic academic note-taking, prioritizing accuracy and understanding over presentation. Piece (2) exhibits rhetorical patterns common in generative AI, including conceptual reframing, metaphor, and a carefully crafted conclusion.
+
+However, its seemingly original insights largely repackage the authors' existing arguments.
+
+**Confidence: moderate.** These differences may reflect writing purposes rather than actual authorship.
+:::
+::::
